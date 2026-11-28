@@ -14,7 +14,7 @@ roles.
 
 ## The stack
 
-Seven public repos that fit together as one story: an agent runs against real
+Eight public repos that fit together as one story: an agent runs against real
 tools, resolves what actually governs in the source documents, retrieves with
 enforced citations, records a trace, gets gated, has its commitments notarized,
 and produces an artifact a human can review. All stdlib-only Python, all
@@ -24,6 +24,7 @@ offline-capable, all with CI on Linux and Windows.
 |---|---|---|
 | **[mcp-rail](https://github.com/TRUE-BLUE-INDUSTRIES/mcp-rail)** | Integration | A minimal MCP client and tool-calling agent loop for local OpenAI-compatible models (LM Studio, Ollama, vLLM). Runtime allow/deny lists and budgets, emits tracegate traces. |
 | **[specclerk](https://github.com/TRUE-BLUE-INDUSTRIES/specclerk)** | Authority | As-of-date resolution over versioned construction documents: addenda supersede specs, change orders modify, RFIs clarify. Reconstructs missing `supersedes` links and escalates conflicts instead of guessing. Includes an adversarial conformance harness. |
+| **[changewake](https://github.com/TRUE-BLUE-INDUSTRIES/changewake)** | Revalidation | When a late addendum or change order arrives, which prior decisions are invalidated, preserved, or must be revalidated? Deterministic, bi-temporal, commitment-aware engine with eight adversarial fixtures and a naive baseline (8/8 vs 1/8). |
 | **[specground](https://github.com/TRUE-BLUE-INDUSTRIES/specground)** | Grounding | SQLite FTS5 retrieval over commercial-construction specs with enforced, resolvable citations. Refuses to answer when nothing supports the claim. Fully offline, no model. |
 | **[hungry-hippa](https://github.com/TRUE-BLUE-INDUSTRIES/hungry-hippa)** | Memory | A local-first memory runtime for AI agents over MCP: episodic memory, provenance, contradiction handling, quarantine for untrusted writes. Your AI can change; your memory doesn't have to. |
 | **[tracegate](https://github.com/TRUE-BLUE-INDUSTRIES/tracegate)** | Eval / governance | CI-grade gates on agent traces: grounding/citations, tool permissions, budgets, injection markers, PII. Exits 0 or 1 so a PR fails when an agent regresses. |
@@ -39,7 +40,8 @@ flowchart LR
     D[Local model<br/>LM Studio / Ollama] --> R[mcp-rail]
     R <--> M[MCP tools<br/>hungry-hippa memory]
     R --> S[specclerk<br/>what governs]
-    S --> G[specground<br/>grounded retrieval]
+    S --> W[changewake<br/>revision impact]
+    W --> G[specground<br/>grounded retrieval]
     R --> T[JSONL trace]
     G --> T
     T --> V[tracegate<br/>CI verdict]
